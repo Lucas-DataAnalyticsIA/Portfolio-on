@@ -1,1280 +1,331 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
+<!doctype html>
+<html lang="pt-BR" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Portfolio - Lucas da Silva Oliveira</title>
-    <link rel="shortcut icon" href="image/monitor.png">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: #333;
-            line-height: 1.6;
-        }
-
-        /* Cabeçalho e Navegação */
-        header {
-            background: rgba(0, 0, 0, 0.9);
-            padding: 1rem 2rem;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-        }
-
-        nav {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: #667eea;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .logo:hover {
-            color: #764ba2;
-        }
-
-        .nav-menu {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-            align-items: center;
-        }
-
-        .nav-menu a {
-            color: #fff;
-            text-decoration: none;
-            font-weight: 500;
-            position: relative;
-            transition: color 0.3s;
-        }
-
-        .nav-menu a:hover {
-            color: #667eea;
-        }
-
-        .nav-menu a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, #667eea, #764ba2);
-            transition: width 0.3s;
-        }
-
-        .nav-menu a:hover::after {
-            width: 100%;
-        }
-
-        .menu-toggle {
-            display: none;
-            flex-direction: column;
-            cursor: pointer;
-            gap: 5px;
-        }
-
-        .menu-toggle span {
-            width: 25px;
-            height: 3px;
-            background: #fff;
-            border-radius: 3px;
-            transition: 0.3s;
-        }
-
-        /* Seção Hero */
-        .hero {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 6rem 2rem;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-            min-height: calc(100vh - 70px);
-        }
-
-        .hero-content h1 {
-            font-size: 3.5rem;
-            color: #fff;
-            margin-bottom: 1rem;
-            animation: fadeInUp 0.8s ease-out;
-        }
-
-        .hero-content p {
-            font-size: 1.2rem;
-            color: rgba(255, 255, 255, 0.9);
-            margin-bottom: 2rem;
-            animation: fadeInUp 0.8s ease-out 0.2s backwards;
-        }
-
-        .hero-content .subtitle {
-            font-size: 1.5rem;
-            color: #667eea;
-            margin-bottom: 2rem;
-            font-weight: 600;
-            animation: fadeInUp 0.8s ease-out 0.4s backwards;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 1rem;
-            animation: fadeInUp 0.8s ease-out 0.6s backwards;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 0.8rem 2rem;
-            border: none;
-            border-radius: 50px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: #fff;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
-        }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.2);
-            color: #fff;
-            border: 2px solid #fff;
-        }
-
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.3);
-            transform: translateY(-2px);
-        }
-
-        .hero-image {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            animation: float 3s ease-in-out infinite;
-        }
-
-        .hero-image-box {
-            width: 300px;
-            height: 300px;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.2));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 3px solid rgba(255, 255, 255, 0.3);
-            font-size: 6rem;
-            overflow: hidden;
-            position: relative;
-            backdrop-filter: blur(10px);
-        }
-
-        .profile-photo {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            border-radius: 50%;
-        }
-
-        /* Animações */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0px);
-            }
-            50% {
-                transform: translateY(-20px);
-            }
-        }
-
-        @keyframes slideInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Seções Principais */
-        section {
-            padding: 5rem 2rem;
-            scroll-behavior: smooth;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            color: #333;
-            position: relative;
-            display: inline-block;
-            width: 100%;
-        }
-
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 80px;
-            height: 4px;
-            background: linear-gradient(90deg, #667eea, #764ba2);
-            margin: 1rem auto 0;
-        }
-
-        /* Seção Sobre */
-        #sobre {
-            background: #f9f9f9;
-        }
-
-        .about-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .about-text h3 {
-            font-size: 1.8rem;
-            margin-bottom: 1rem;
-            color: #667eea;
-        }
-
-        .about-text p {
-            margin-bottom: 1rem;
-            color: #555;
-            font-size: 1.1rem;
-            line-height: 1.8;
-        }
-
-        .about-box {
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
-            padding: 2rem;
-            border-radius: 10px;
-            border-left: 4px solid #667eea;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-top: 1.5rem;
-            transition: transform 0.3s;
-        }
-
-        .about-box:hover {
-            transform: translateX(10px);
-        }
-
-        .about-box-icon {
-            font-size: 2rem;
-            min-width: 50px;
-        }
-
-        /* Seção Habilidades */
-        #habilidades {
-            background: #fff;
-        }
-
-        .skills-grid {
-            max-width: 1000px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-
-        .skill-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 2rem;
-            border-radius: 10px;
-            color: #fff;
-            text-align: center;
-            transition: all 0.3s;
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
-            cursor: pointer;
-        }
-
-        .skill-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
-        }
-
-        .skill-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .skill-card ul {
-            list-style: none;
-            text-align: left;
-        }
-
-        .skill-card li {
-            padding: 0.5rem 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .skill-card li:last-child {
-            border-bottom: none;
-        }
-
-        /* Seção Projetos */
-        #projetos {
-            background: #f9f9f9;
-        }
-
-        .projects-grid {
-            max-width: 1000px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .project-card {
-            background: #fff;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s;
-            cursor: pointer;
-        }
-
-        .project-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        }
-
-        .project-image {
-            width: 100%;
-            height: 200px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-            color: rgba(255, 255, 255, 0.7);
-        }
-
-        .project-content {
-            padding: 1.5rem;
-        }
-
-        .project-content h3 {
-            font-size: 1.3rem;
-            margin-bottom: 0.8rem;
-            color: #333;
-        }
-
-        .project-content p {
-            color: #666;
-            margin-bottom: 1rem;
-            font-size: 0.95rem;
-        }
-
-        .project-tags {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-
-        .tag {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: #fff;
-            padding: 0.3rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-        }
-
-        /* Seção Contato */
-        #contato {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: #fff;
-            text-align: center;
-        }
-
-        /* Seção Experiência Profissional */
-        #experiencia {
-            background: #fff;
-        }
-
-        /* Seção Soft Skills */
-        #softskills {
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
-        }
-
-        .softskills-grid {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-        }
-
-        .softskill-card {
-            background: #fff;
-            padding: 2rem;
-            border-radius: 12px;
-            text-align: center;
-            transition: all 0.3s;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-            border-top: 4px solid #667eea;
-        }
-
-        .softskill-card:hover {
-            transform: translateY(-10px);
-            border-top-color: #764ba2;
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
-        }
-
-        .softskill-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            display: block;
-        }
-
-        .softskill-card h3 {
-            font-size: 1.4rem;
-            color: #333;
-            margin-bottom: 1rem;
-            font-weight: 600;
-        }
-
-        .softskill-description {
-            color: #666;
-            font-size: 0.95rem;
-            line-height: 1.7;
-        }
-
-        .experience-container {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .experience-item {
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
-            border-left: 4px solid #667eea;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            border-radius: 8px;
-            transition: all 0.3s;
-        }
-
-        .experience-item:hover {
-            border-left-color: #764ba2;
-            transform: translateX(10px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.1);
-        }
-
-        .experience-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 0.8rem;
-            flex-wrap: wrap;
-        }
-
-        .experience-title {
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: #333;
-        }
-
-        .experience-period {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: #fff;
-            padding: 0.4rem 1rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            white-space: nowrap;
-        }
-
-        .experience-company {
-            font-size: 1.1rem;
-            color: #667eea;
-            font-weight: 500;
-            margin-bottom: 0.8rem;
-        }
-
-        .experience-description {
-            color: #555;
-            line-height: 1.8;
-            font-size: 0.95rem;
-        }
-
-        /* Seção Artigos e Iniciações Científicas */
-        #artigos {
-            background: #f9f9f9;
-        }
-
-        .articles-container {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .article-section {
-            margin-bottom: 3rem;
-        }
-
-        .article-section-title {
-            font-size: 1.8rem;
-            color: #667eea;
-            margin-bottom: 1.5rem;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-        }
-
-        .article-item {
-            background: #fff;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            border-radius: 8px;
-            border-left: 3px solid #764ba2;
-            transition: all 0.3s;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-        }
-
-        .article-item:hover {
-            transform: translateX(8px);
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
-        }
-
-        .article-item-title {
-            color: #333;
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-        }
-
-        .article-item-text {
-            color: #666;
-            font-size: 0.95rem;
-            line-height: 1.7;
-        }
-
-        /* Seção Formação Acadêmica */
-        #formacao {
-            background: #fff;
-        }
-
-        .education-container {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .education-item {
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.08), rgba(118, 75, 162, 0.08));
-            padding: 2rem;
-            margin-bottom: 2rem;
-            border-radius: 10px;
-            border-top: 4px solid #667eea;
-            transition: all 0.3s;
-            position: relative;
-        }
-
-        .education-item:hover {
-            border-top-color: #764ba2;
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.15);
-        }
-
-        .education-degree {
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 0.5rem;
-        }
-
-        .education-institution {
-            font-size: 1rem;
-            color: #667eea;
-            font-weight: 500;
-            margin-bottom: 0.8rem;
-        }
-
-        .education-period {
-            display: inline-block;
-            background: #667eea;
-            color: #fff;
-            padding: 0.3rem 0.9rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-        }
-
-        .education-description {
-            color: #555;
-            font-size: 0.95rem;
-            line-height: 1.8;
-        }
-
-        .education-highlight {
-            background: linear-gradient(90deg, rgba(102, 126, 234, 0.1), transparent);
-            border-left: 3px solid #764ba2;
-            padding: 0.8rem 1rem;
-            margin-top: 1rem;
-            border-radius: 4px;
-            color: #555;
-            font-style: italic;
-        }
-
-        #contato .section-title {
-            color: #fff;
-        }
-
-        #contato .section-title::after {
-            background: rgba(255, 255, 255, 0.5);
-        }
-
-        .contact-content {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .contact-content p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-        }
-
-        .contact-methods {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .contact-method {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 2rem;
-            border-radius: 10px;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            transition: all 0.3s;
-        }
-
-        .contact-method:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: translateY(-5px);
-        }
-
-        .contact-method a {
-            color: #fff;
-            text-decoration: none;
-            font-weight: 600;
-            transition: color 0.3s;
-        }
-
-        .contact-method a:hover {
-            color: #ffd700;
-        }
-
-        /* Footer */
-        footer {
-            background: rgba(0, 0, 0, 0.95);
-            color: #fff;
-            text-align: center;
-            padding: 2rem;
-            margin-top: 3rem;
-        }
-
-        /* Responsivo */
-        @media (max-width: 768px) {
-            .hero {
-                grid-template-columns: 1fr;
-                padding: 3rem 2rem;
-                min-height: auto;
-            }
-
-            .hero-content h1 {
-                font-size: 2.5rem;
-            }
-
-            .hero-content p {
-                font-size: 1rem;
-            }
-
-            .nav-menu {
-                gap: 1rem;
-            }
-
-            .nav-menu a {
-                font-size: 0.9rem;
-            }
-
-            .about-container {
-                grid-template-columns: 1fr;
-            }
-
-            .menu-toggle {
-                display: flex;
-            }
-
-            .nav-menu {
-                position: absolute;
-                top: 70px;
-                left: 0;
-                right: 0;
-                background: rgba(0, 0, 0, 0.95);
-                flex-direction: column;
-                gap: 0;
-                max-height: 0;
-                overflow: hidden;
-                transition: max-height 0.3s;
-                padding: 0;
-            }
-
-            .nav-menu.active {
-                max-height: 400px;
-                padding: 1rem 0;
-            }
-
-            .nav-menu a {
-                padding: 1rem 2rem;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            }
-
-            .cta-buttons {
-                flex-direction: column;
-            }
-
-            .btn {
-                width: 100%;
-                text-align: center;
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
-
-            .contact-methods {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lucas Oliveira: professor e pesquisador em imunologia e dados em saúde</title>
+<meta name="description" content="Biomédico em Manaus, doutorando no PPGIBA/UFAM e professor na Universidade Nilton Lins. Aulas, pesquisa com machine learning e projetos de análise de dados.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lucas Oliveira: professor e pesquisador em imunologia e dados em saúde">
+<meta property="og:description" content="Aulas, pesquisa com machine learning na doença falciforme e projetos de análise de dados, em Manaus.">
+<meta property="og:image" content="https://lucas-dataanalyticsia.github.io/Portfolio-on/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://lucas-dataanalyticsia.github.io/Portfolio-on/">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+@font-face { font-family: "Manrope"; font-style: normal; font-display: swap; font-weight: 200 800;
+  src: url("assets/fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Manrope"; font-style: normal; font-display: swap; font-weight: 200 800;
+  src: url("assets/fonts/manrope-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+:root {
+  --p-bg: #ffffff; --p-surface: #f4f4f2; --p-ink: #1f2b4d; --p-muted: #646b81;
+  --p-accent: #f7941d; --p-accent-ink: #1f2b4d; --p-action: #f7941d; --p-action-ink: #1f2b4d;
+  --p-inv-bg: #05070a; --p-inv-surface: #111417; --p-inv-ink: #ffffff; --p-inv-muted: #939597;
+  --p-inv-accent: #f7941d; --p-inv-accent-ink: #1f2b4d; --p-inv-action: #f7941d; --p-inv-action-ink: #1f2b4d;
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-text: "Manrope", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+  --ly-scale: 0.97;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<style>
+  /* a row list beside its picture: the name and a line on the left, the period on the right */
+  .rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+  .rows p { margin: 0; grid-column: 1; }
+  #ensino .frame, #pesquisa .panel { height: 100%; min-height: 420px; }
+  #ensino .frame .frame__img { object-position: 0 0; }
+  #projetos .group .panel { --p-h: 300px; }
+  #projetos > .wrap > .grid { row-gap: var(--s-6); }
+  #projetos > .wrap > .grid .card > p { min-height: 0; }
+  #projetos > .wrap > .grid .panel { --p-h: 200px; flex: 0 0 auto; height: 200px; }
+  #projetos .frame__img { object-position: 0 0; }
+  .file-flow { display: flex; align-items: center; justify-content: center; gap: var(--s-5); height: 100%; }
+  .file-flow img { width: 72px; height: 72px; }
+  .file-flow .count { font: 500 var(--t-h3)/1 var(--font-display); }
+  .tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); list-style: none; margin: 0; padding: 0; }
+  .tools li { display: flex; align-items: center; gap: var(--s-3); min-height: 56px; padding: var(--s-3) var(--s-4); border-radius: var(--r-md); background: var(--g-alt, var(--p-surface)); font-weight: 500; }
+  .tools img { width: 28px; height: 28px; flex: none; }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--s-2); list-style: none; margin: var(--s-5) 0 0; padding: 0; }
+  .tags li { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: var(--t-small); }
+  .socials a { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; }
+  .socials img { width: 22px; height: 22px; }
+  @media (max-width: 1023px) { #ensino .frame, #pesquisa .panel { min-height: 280px; } }
+  .hero h1 { hyphens: manual; }
+  .pub-links { margin-top: var(--s-6); }
+  @media (max-width: 639px) { .footer.closing { padding-bottom: calc(var(--s-7, 48px) + 76px); } }
+  @media (min-width: 640px) { #publicacoes .wrap > .rows > li:first-child { padding-top: var(--s-4); } }
+  .tools-panel { padding: var(--s-6); display: block; }
+  .tools-panel .tools li { background: var(--p-bg); }
+  :focus-visible { outline-color: var(--p-ink); }
+  .ground-inverse :focus-visible { outline-color: var(--p-inv-ink); }
+  @media (max-width: 639px) {
+    #ensino .frame, #pesquisa .panel { min-height: 240px; }
+    .tools-panel { padding: var(--s-4); }
+    #projetos .group .panel { --p-h: 200px; }
+    #projetos > .wrap > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-5); }
+    #projetos > .wrap > .grid .card { grid-column: auto; }
+    #projetos > .wrap > .grid .card > p { display: none; }
+    #projetos > .wrap > .grid .panel { --p-h: 150px; height: 150px; }
+    #projetos > .wrap > .grid h3 { font-size: var(--t-body); }
+  }
+</style>
 </head>
 <body>
-    <!-- Header e Navegação -->
-    <header>
-        <nav>
-            <a href="#" class="logo">Lucas da Silva Oliveira</a>
-            <div class="menu-toggle" id="menuToggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="#inicio">Página Inicial</a></li>
-                <li><a href="#sobre">Sobre mim</a></li>
-                <li><a href="#habilidades">Habilidades</a></li>
-                <li><a href="#softskills">Soft Skills</a></li>
-                <li><a href="#experiencia">Experiência</a></li>
-                <li><a href="#formacao">Formação</a></li>
-                <li><a href="#projetos">Meus Projetos</a></li>
-                <li><a href="#contato">Contato</a></li>
-            </ul>
-        </nav>
-    </header>
+<!-- type: service (a personal academic portfolio: people hire or invite Lucas)
+     deal: hero split, nav nav-split, close close-photo -> close-word head row without the name (no second photograph),
+     footer footer-dark, rhythm space, buttons solid, mark stack; palette white-navy-tab, type manrope
+     moments: word-highlight in #trabalho -->
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Pular para o conteúdo</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Lucas Oliveira</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item"><a class="nav__link" href="#ensino">Ensino</a></div>
+      <div class="nav__item"><a class="nav__link" href="#pesquisa">Pesquisa</a></div>
+      <div class="nav__item"><a class="nav__link" href="#publicacoes">Artigos</a></div>
+      <div class="nav__item"><a class="nav__link" href="#projetos">Projetos</a></div>
+      <div class="nav__item"><a class="nav__link" href="#formacao">Formação</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://wa.me/5592985582702" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 
-    <!-- Seção Hero -->
-    <section id="inicio" class="hero">
-        <div class="hero-content">
-            <h1>Bem-vindo(a)!</h1>
-            <p class="subtitle">Professor e Pesquisador na área da saúde</p>
-            <p>
-                Sou apaixonado por criar soluções digitais inovadoras e impactantes dentro da área da saúde. 
-                Com experiência em Imunologia, Microbiologia, Hematologia e desenvolvimento web, trabalho para transformar 
-                ideias em realidade através de código limpo e design intuitivo.
-            </p>
-            <div class="cta-buttons">
-                <a href="#projetos" class="btn btn-primary">Ver Meus Projetos</a>
-                <a href="#contato" class="btn btn-secondary">Entrar em Contato</a>
-            </div>
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Doutorando no PPGIBA/UFAM desde 2025</p>
+        <h1 id="hero-h">Professor e pesquisador em imunologia</h1>
+        <p class="hero__lead">Sou biomédico em Manaus. Dou aulas na Universidade Nilton Lins e estudo a doença falciforme com machine learning, em parceria com a Fundação HEMOAM.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://wa.me/5592985582702" target="_blank" rel="noopener">Falar no WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#projetos">Ver os projetos</a>
         </div>
-        <div class="hero-image">
-            <div class="hero-image-box">
-                <img src="image/Foto-perfil.jpg" alt="Foto de perfil" class="profile-photo">
-            </div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <img src="image/lucas-oliveira.jpg" alt="Lucas Oliveira sorrindo, de jaleco preto com o nome bordado" style="--ly-pos: 50% 30%" fetchpriority="high" data-source="client" data-subject="retrato de Lucas Oliveira">
+        <div class="ly-float">
+          <div class="ly-float__row"><span class="ly-live">Biomedicina</span><span>desde 2026</span></div>
+          <div class="ly-float__title">Professor assistente na Universidade Nilton Lins</div>
         </div>
-    </section>
+      </div>
+    </div></div>
+  </section>
 
-    <!-- Seção Sobre Mim -->
-    <section id="sobre">
-        <h2 class="section-title">Sobre Mim</h2>
-        <div class="about-container">
-            <div class="about-text">
-                <h3>Quem sou eu?</h3>
-                <p>
-                    Sou um Pesquisador e desenvolvedor apaixonado pela saúde e tecnologia com foco em criar 
-                    experiências digitais excepcionais. Tenho dedicado meu tempo a dominar as 
-                    tecnologias modernas e as melhores práticas de desenvolvimento.
-                </p>
-                <p>
-                    Minha jornada no desenvolvimento começou com curiosidade e se transformou 
-                    em uma carreira gratificante onde posso ajudar empresas e pessoas a 
-                    alcançar seus objetivos através da tecnologia.
-                </p>
-                <div class="about-box">
-                    <div class="about-box-icon">
-                        <img src="image/missao.png" alt="Missão" style="width: 40px; height: 40px; object-fit: contain;">
-                    </div>
-                    <div>
-                        <strong>Minha Missão:</strong> Criar soluções tecnológicas que façam diferença
-                    </div>
-                </div>
-                <div class="about-box">
-                    <div class="about-box-icon">
-                        <img src="image/objetivo.png" alt="Objetivo" style="width: 40px; height: 40px; object-fit: contain;">
-                    </div>
-                    <div>
-                        <strong>Objetivo:</strong> Continuar aprendendo e crescendo como Pesquisador e desenvolvedor
-                    </div>
-                </div>
-            </div>
-            <div class="hero-image">
-                <div class="hero-image-box">
-                    <img src="image/Foto-perfil.jpg" alt="Foto de perfil - Lucas Oliveira" class="profile-photo">
-                </div>
-            </div>
+  <section class="section" id="ensino" style="--hm: 2" aria-labelledby="ensino-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="ensino-h">Ensino na graduação, no técnico e na pós. <span class="muted">Quatro instituições em Manaus desde 2024.</span></h2>
+      </div>
+      <div class="grid grid--top fill">
+        <ul class="rows span-6">
+          <li><span class="rows__name">Universidade Nilton Lins<small>Professor assistente de Biomedicina</small></span><p>Fisiologia, Bases Biológicas, Saúde, Ciência e Profissão, Epidemiologia e Bioestatística. Bancas de TCC e Teste de Progresso.</p><span class="rows__value">2026</span></li>
+          <li><span class="rows__name">FAMETRO<small>Pós-graduação lato sensu</small></span><p>Técnicas de Imunodiagnóstico e Biossegurança no Ambiente de Trabalho.</p><span class="rows__value">2026</span></li>
+          <li><span class="rows__name">CETAM<small>Cursos técnicos e especialização</small></span><p>Microbiologia, Patologia Clínica, Hemoterapia, Parasitologia e Biossegurança.</p><span class="rows__value">2024–2026</span></li>
+          <li><span class="rows__name">Gabarito Rápido<small>Sistema piloto que eu criei</small></span><p>Corrige provas objetivas pela foto do celular e gera a planilha de notas da turma.</p><span class="rows__value">2026</span></li>
+        </ul>
+        <div class="frame frame--photo frame--fill span-6 start-7">
+          <img class="frame__img" src="image/gabarito-rapido.jpg" alt="Tela inicial do Gabarito Rápido com uma prova de exemplo corrigida" loading="lazy" data-source="client" data-subject="sistema Gabarito Rápido">
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Seção Habilidades -->
-    <section id="habilidades">
-        <h2 class="section-title">Habilidades</h2>
-        <div class="skills-grid">
-            <div class="skill-card">
-                <h3><img src="image/programacao.png" alt="Programação" style="width: 30px; height: 30px; object-fit: contain; vertical-align: middle;" /> Programação</h3>
-                <ul>
-                    <li>HTML5 & CSS3</li>
-                    <li>Python</li>
-                    <li>R</li>
-                 </ul>
-            </div>
-            <div class="skill-card">
-                <h3><img src="image/biologia.png" alt="Ciências Biológicas" style="width: 30px; height: 30px; object-fit: contain; vertical-align: middle;" /> Ciências Biológicas</h3>
-                <ul>
-                    <li>Imunologia</li>
-                    <li>Hematologia</li>
-                    <li>Microbiologia</li>
-                    <li>Genética e Biomol</li>
-                </ul>
-            </div>
-            <div class="skill-card">
-                <h3><img src="image/analise-dados.png" alt="Análise de dados" style="width: 30px; height: 30px; object-fit: contain; vertical-align: middle;" /> Análise de dados</h3>
-                <ul>
-                    <li>Power BI</li>
-                    <li>Inteligência Artifical</li>
-                    <li>Machine Learning</li>
-                    <li>Bioestatistica</li>
-                </ul>
-            </div>
+  <section class="section ground-surface" id="pesquisa" style="--hm: 2" aria-labelledby="pesquisa-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="pesquisa-h">Pesquisa em imunologia e hematologia. <span class="muted">Da bancada à predição de desfechos clínicos.</span></h2>
+      </div>
+      <div class="grid grid--top fill">
+        <ul class="rows span-6">
+          <li><span class="rows__name">Doutorado, PPGIBA/UFAM<small>Com a Fundação HEMOAM</small></span><p>Modelos de machine learning para prever desfechos clínicos na anemia falciforme a partir de marcadores imunológicos.</p><span class="rows__value">2025–atual</span></li>
+          <li><span class="rows__name">Mestrado, PPGBIOTEC/UFAM<small>Biotecnologia</small></span><p>Variantes do gene HLA-G e HLA-G solúvel em pacientes com doença falciforme.</p><span class="rows__value">2023–2025</span></li>
+          <li><span class="rows__name">Iniciação científica<small>Fundação HEMOAM</small></span><p>Anticorpos em pessoas que tiveram COVID-19.</p><span class="rows__value">2021–2022</span></li>
+          <li><span class="rows__name">Iniciação científica<small>Fundação HEMOAM</small></span><p>Resposta de linfócitos T em pessoas que tiveram COVID-19.</p><span class="rows__value">2020–2021</span></li>
+        </ul>
+        <div class="panel span-6 start-7">
+          <div class="dg" data-diagram><script type="application/json">{"layout": "lanes", "alt": "Os prontuários revisados formam um banco único, que treina três modelos: Random Forest (RF), XGBoost (XGB) e redes neurais (MLP).", "ground": "none", "motion": {"pulse": "none"}, "input": {"label": "Dados", "icon": "ui:clipboard-list"}, "core": {"label": "Banco", "icon": "ui:database"}, "lanes": [{"label": "RF", "icon": "ui:git-branch"}, {"label": "XGB", "icon": "ui:chart-line"}, {"label": "MLP", "icon": "ui:brain"}]}</script></div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Seção Soft Skills -->
-    <section id="softskills">
-        <h2 class="section-title">💡 Soft Skills</h2>
-        <div class="softskills-grid">
-            <div class="softskill-card">
-                <span class="softskill-icon">🤝</span>
-                <h3>Comunicação</h3>
-                <p class="softskill-description">
-                    Excelente capacidade de se comunicar de forma clara e objetiva com diferentes públicos, desde colegas técnicos até stakeholders não técnicos.
-                </p>
-            </div>
+  <section class="section statement" id="trabalho" data-moment="word-highlight" aria-label="Como eu trabalho">
+    <div class="wrap">
+      <p class="t-label">Como eu trabalho</p>
+      <p class="mo-wh__text">Passo o dia entre a bancada, a sala de aula e o código. Analiso dados de pacientes, ensino estudantes a ler esses números e construo as ferramentas que faltam no caminho, sempre a partir de <strong>dados reais</strong>.</p>
+    </div>
+  </section>
 
-            <div class="softskill-card">
-                <span class="softskill-icon">🎯</span>
-                <h3>Liderança</h3>
-                <p class="softskill-description">
-                    Experiência em liderar equipes, orientar estudantes e inspirar indivíduos a alcançarem seus objetivos através de metodologias efetivas.
-                </p>
-            </div>
-
-            <div class="softskill-card">
-                <span class="softskill-icon">🧠</span>
-                <h3>Pensamento Crítico</h3>
-                <p class="softskill-description">
-                    Capacidade de análise profunda, avaliação crítica de informações e tomada de decisões baseadas em evidências científicas.
-                </p>
-            </div>
-
-            <div class="softskill-card">
-                <span class="softskill-icon">⚙️</span>
-                <h3>Adaptabilidade</h3>
-                <p class="softskill-description">
-                    Flexibilidade para trabalhar em diferentes contextos e ambientes, desde pesquisa acadêmica até ambiente corporativo.
-                </p>
-            </div>
-
-            <div class="softskill-card">
-                <span class="softskill-icon">🤲</span>
-                <h3>Colaboração</h3>
-                <p class="softskill-description">
-                    Trabalho efetivo em equipes multidisciplinares, respeitando diferentes perspectivas e contribuindo para objetivos comuns.
-                </p>
-            </div>
-
-            <div class="softskill-card">
-                <span class="softskill-icon">📚</span>
-                <h3>Aprendizado Contínuo</h3>
-                <p class="softskill-description">
-                    Paixão por aprender e se atualizar constantemente sobre novas tecnologias, metodologias e tendências na área da saúde.
-                </p>
-            </div>
-
-            <div class="softskill-card">
-                <span class="softskill-icon">⏱️</span>
-                <h3>Gestão de Tempo</h3>
-                <p class="softskill-description">
-                    Capacidade de organizar prioridades, cumprir prazos e gerenciar múltiplos projetos simultaneamente com eficiência.
-                </p>
-            </div>
-
-            <div class="softskill-card">
-                <span class="softskill-icon">💪</span>
-                <h3>Resiliência</h3>
-                <p class="softskill-description">
-                    Determinação para superar desafios, aprender com fracassos e manter foco em objetivos a longo prazo.
-                </p>
-            </div>
-
-            <div class="softskill-card">
-                <span class="softskill-icon">🎓</span>
-                <h3>Mentoria e Ensino</h3>
-                <p class="softskill-description">
-                    Capacidade de transmitir conhecimentos de forma clara e efetiva, orientando e desenvolvendo talentos através de metodologias pedagógicas inovadoras.
-                </p>
-            </div>
+  <section class="section g2m" id="publicacoes" aria-labelledby="publicacoes-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+        <h2 id="publicacoes-h">Artigos publicados. <span class="muted">Imunologia, hematologia e COVID-19.</span></h2>
         </div>
-    </section>
+        <ul class="rows">
+          <li><span class="rows__name"><a class="link" href="https://periodicos.ufam.edu.br/index.php/revistahugv/article/view/21023" target="_blank" rel="noopener">Vacinação contra a COVID-19 no Brasil: resposta imunológica, efetividade clínica e duração da proteção</a><small>Revista do Hospital Universitário Getúlio Vargas, revisão integrativa</small></span><span class="rows__value">2026</span></li>
+          <li><span class="rows__name"><a class="link" href="https://periodicos.ufam.edu.br/index.php/revistahugv/article/view/19010" target="_blank" rel="noopener">Aspectos clínicos, hematológicos e imunológicos da anemia falciforme na população do Amazonas</a><small>Revista do Hospital Universitário Getúlio Vargas, revisão</small></span><span class="rows__value">2026</span></li>
+        </ul>
+      </div>
+      <ul class="rows">
+        <li><span class="rows__name"><a class="link" href="https://onlinelibrary.wiley.com/doi/10.1155/jimr/8747974" target="_blank" rel="noopener">HLA-G in hematological malignancies: immunoregulatory mechanisms and implications for immune evasion and immunotherapy</a><small>Journal of Immunology Research, revisão</small></span><span class="rows__value">2026</span></li>
+        <li><span class="rows__name"><a class="link" href="https://www.nature.com/articles/s41598-024-71419-x" target="_blank" rel="noopener">Immunologic mediators profile in COVID-19 convalescence</a><small>Scientific Reports, artigo original</small></span><span class="rows__value">2024</span></li>
+        <li><span class="rows__name"><a class="link" href="https://www.mdpi.com/2673-5601/3/1/7" target="_blank" rel="noopener">Immune dynamics involved in acute and convalescent COVID-19 patients</a><small>Immuno (MDPI), revisão</small></span><span class="rows__value">2023</span></li>
+      </ul>
+      <div class="btn-row pub-links">
+        <a class="btn btn--secondary" href="https://lattes.cnpq.br/4462322428308549" target="_blank" rel="noopener">Ver o currículo Lattes</a>
+        <a class="btn btn--secondary" href="https://orcid.org/0000-0002-7084-4087" target="_blank" rel="noopener">Ver o perfil no ORCID</a>
+      </div>
+    </div>
+  </section>
 
-    <!-- Seção Experiência Profissional -->
-    <section id="experiencia">
-        <h2 class="section-title">💼 Experiência Profissional</h2>
-        <div class="experience-container">
-            <div class="experience-item">
-                <div class="experience-header">
-                    <div>
-                        <div class="experience-title">Professor</div>
-                        <div class="experience-company">CETAM</div>
-                    </div>
-                    <div class="experience-period">2024 – 2025</div>
-                </div>
-                <div class="experience-description">
-                    Disciplinas ministradas em Imunologia, Microbiologia, Ciências Biológicas, Análises clínicas e metodologia empregada a criação de relatórios.
-                </div>
-            </div>
-
-            <div class="experience-item">
-                <div class="experience-header">
-                    <div>
-                        <div class="experience-title">Técnico em Informática</div>
-                        <div class="experience-company">WOMP/Telecom</div>
-                    </div>
-                    <div class="experience-period">2022 – 2023</div>
-                </div>
-                <div class="experience-description">
-                    Informática, redes de computadores, internet, pacote office, software e hardware.
-                </div>
-            </div>
+  <section class="section g2" id="projetos" aria-labelledby="projetos-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="projetos-h">Projetos com dados e web. <span class="muted">Sites, painéis e automações para quem ensina e pesquisa.</span></h2>
         </div>
-    </section>
-
-    <!-- Seção Artigos e Iniciações Científicas -->
-    <section id="artigos">
-        <h2 class="section-title">📄 Artigos & Pesquisa Científica</h2>
-        <div class="articles-container">
-            <!-- Artigos Publicados -->
-            <div class="article-section">
-                <h3 class="article-section-title">📰 Artigos Publicados</h3>
-                <div class="article-item">
-                    <div class="article-item-title">Publicações em Periódicos e Simpósios</div>
-                    <div class="article-item-text">
-                        Publicações em periódicos e simpósios nas áreas de Imunologia, Hematologia e Biotecnologia, com foco em resposta imune e técnicas laboratoriais.
-                    </div>
-                </div>
-                <div class="article-item">
-                    <div class="article-item-title">Trabalhos Apresentados em Congressos</div>
-                    <div class="article-item-text">
-                        Trabalhos apresentados em congressos nacionais e internacionais sobre resposta imune celular e humoral aplicado a doenças como COVID-19 e Doença Falciforme.
-                    </div>
-                </div>
-            </div>
-
-            <!-- Iniciações Científicas -->
-            <div class="article-section">
-                <h3 class="article-section-title">🔬 Iniciações Científicas</h3>
-                <div class="article-item">
-                    <div class="article-item-title">Estudos sobre Resposta Imune de Células T em COVID-19</div>
-                    <div class="article-item-text">
-                        <strong>PAIC/HEMOAM | 2020 – 2021</strong><br>
-                        Pesquisa focada em estudos sobre resposta imune de células T em pacientes que tiveram COVID-19, investigando mecanismos de resposta celular e imunológica.
-                    </div>
-                </div>
-                <div class="article-item">
-                    <div class="article-item-title">Parâmetros Hematológicos e Resposta Imune em COVID-19</div>
-                    <div class="article-item-text">
-                        <strong>PAIC/HEMOAM | 2019 – 2020</strong><br>
-                        Pesquisa em parâmetros hematológicos e resposta imune humoral de pacientes que tiveram COVID-19, analisando biomarcadores e respostas sorológicas.
-                    </div>
-                </div>
-            </div>
+        <div class="grid">
+          <a class="card card--row card--open span-6" href="https://lucas-dataanalyticsia.github.io/AcadBio/" target="_blank" rel="noopener">
+            <h3>Site da AcadBio</h3>
+            <p>Colaborei na criação do site da AcadBio, consultoria acadêmica e científica com atendimento online em todo o Brasil.</p>
+            <div class="panel"><img class="frame__img" src="image/acadbio.jpg" alt="Página inicial do site da AcadBio" loading="lazy" data-source="client" data-subject="site da AcadBio"></div>
+          </a>
+          <article class="card card--row card--open span-6">
+            <h3>Anais do 9th HITMeeting Amazon</h3>
+            <p>Um script em Python passou 97 resumos em Word para o modelo de artigo dos anais do evento.</p>
+            <div class="panel"><div class="file-flow" role="img" aria-label="97 arquivos Word convertidos para o modelo dos anais">
+              <img src="assets/icons/docx.svg" alt=""><span class="count">97</span>
+              <img src="assets/icons/python.svg" alt="">
+              <img src="assets/icons/pdf.svg" alt="">
+            </div></div>
+          </article>
         </div>
-    </section>
+      </div>
+      <div class="grid">
+        <a class="card card--row card--open span-6" href="https://app.powerbi.com/view?r=eyJrIjoiNGNiZjliM2MtNmUxOC00ODliLWFlZTMtY2QyZjBjZDAxMWI5IiwidCI6IjBhMTNmN2ZiLTM2OGUtNGQ0OC1hYjI2LTc5Y2FlMzBkNDA3ZCJ9" target="_blank" rel="noopener">
+          <h3>Painel de produção</h3>
+          <p>Metas, volume e paradas por linha, em Power BI.</p>
+          <div class="panel"><img class="frame__img" src="image/dash-prod.jpg" alt="Painel de produção em Power BI" loading="lazy" data-source="client" data-subject="painel de produção"></div>
+        </a>
+        <a class="card card--row card--open span-6" href="https://i.ibb.co/JWk7ttwd/image.png" target="_blank" rel="noopener">
+          <h3>Painel de RH</h3>
+          <p>Contratações e perfil das equipes, em Power BI.</p>
+          <div class="panel"><img class="frame__img" src="image/dash-rh.jpg" alt="Painel de RH em Power BI" loading="lazy" data-source="client" data-subject="painel de RH"></div>
+        </a>
+        <a class="card card--row card--open span-6" href="https://app.powerbi.com/view?r=eyJrIjoiZTAxZTE5M2YtNzVlMi00MTFhLTg5ZGQtNzg3ZDYwNDIzOGU5IiwidCI6IjBhMTNmN2ZiLTM2OGUtNGQ0OC1hYjI2LTc5Y2FlMzBkNDA3ZCJ9" target="_blank" rel="noopener">
+          <h3>Painel financeiro</h3>
+          <p>Receitas, despesas e margens por período, em Power BI.</p>
+          <div class="panel"><img class="frame__img" src="image/dash-financeiro.jpg" alt="Painel financeiro em Power BI" loading="lazy" data-source="client" data-subject="painel financeiro"></div>
+        </a>
+        <a class="card card--row card--open span-6" href="https://app.powerbi.com/view?r=eyJrIjoiMWNjYzlkNDUtMjhmZC00NGYwLWJmMGUtYWFhZGU2OGYwMjJmIiwidCI6IjBhMTNmN2ZiLTM2OGUtNGQ0OC1hYjI2LTc5Y2FlMzBkNDA3ZCJ9" target="_blank" rel="noopener">
+          <h3>Painel de vendas</h3>
+          <p>Vendas por produto, região e mês, em Power BI.</p>
+          <div class="panel"><img class="frame__img" src="image/dash-vendas.jpg" alt="Painel de vendas em Power BI" loading="lazy" data-source="client" data-subject="painel de vendas"></div>
+        </a>
+      </div>
+    </div>
+  </section>
 
-    <!-- Seção Formação Acadêmica -->
-    <section id="formacao">
-        <h2 class="section-title">🎓 Formação Acadêmica & Certificações</h2>
-        <div class="education-container">
-            <div class="education-item">
-                <div class="education-degree">Doutorado em Imunologia Básica e Aplicada</div>
-                <div class="education-institution">PPGIBA/UFAM</div>
-                <div class="education-period">2025 – Atual</div>
-                <div class="education-description">
-                    Pesquisas com foco em abordagens integradas utilizando inteligência artificial e algoritmos de machine learning aplicado a dados de pacientes com doença falciforme.
-                </div>
-                <div class="education-highlight">
-                    <strong>Foco:</strong> IA aplicada a imunologia e doenças hematológicas
-                </div>
-            </div>
-
-            <div class="education-item">
-                <div class="education-degree">Especialista em Microbiologia e Imunologia</div>
-                <div class="education-institution">FAMETRO</div>
-                <div class="education-period">2024 – 2026</div>
-                <div class="education-description">
-                    Especialização em técnicas avançadas de microbiologia e imunologia, aprofundando conhecimentos em diagnósticos laboratoriais e análises immunológicas.
-                </div>
-            </div>
-
-            <div class="education-item">
-                <div class="education-degree">Mestrado em Biotecnologia</div>
-                <div class="education-institution">PPGBIOTEC/UFAM</div>
-                <div class="education-period">2023 – 2025</div>
-                <div class="education-description">
-                    Pesquisa aplicada em Imunologia, Hematologia e Genética, com ênfase em técnicas laboratoriais e análise de dados.
-                </div>
-                <div class="education-highlight">
-                    <strong>Áreas:</strong> Imunologia • Hematologia • Genética
-                </div>
-            </div>
-
-            <div class="education-item">
-                <div class="education-degree">Biomédico Analista Clínico</div>
-                <div class="education-institution">UNINORTE</div>
-                <div class="education-period">2018 – 2022</div>
-                <div class="education-description">
-                    Foco nas principais áreas dentro das análises clínicas, com formação sólida em metodologias e técnicas diagnósticas.
-                </div>
-                <div class="education-highlight">
-                    <strong>Especialidades:</strong> Hematologia • Imunologia • Parasitologia • Urinálise • Microbiologia
-                </div>
-            </div>
+  <section class="section ground-surface" id="formacao" style="--hm: 2" aria-labelledby="formacao-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="formacao-h">Formação e ferramentas. <span class="muted">Da informática à imunologia.</span></h2>
+      </div>
+      <div class="grid grid--top fill">
+        <ul class="rows span-6">
+          <li><span class="rows__name">Doutorado em Imunologia Básica e Aplicada<small>PPGIBA/UFAM</small></span><span class="rows__value">2025–atual</span></li>
+          <li><span class="rows__name">Mestrado em Biotecnologia<small>PPGBIOTEC/UFAM</small></span><span class="rows__value">2023–2025</span></li>
+          <li><span class="rows__name">Especialização em Microbiologia e Imunologia<small>FAMETRO</small></span><span class="rows__value">Concluída</span></li>
+          <li><span class="rows__name">Bacharelado em Biomedicina<small>UNINORTE</small></span><span class="rows__value">2018–2022</span></li>
+          <li><span class="rows__name">Técnico em informática na WOMP Telecom<small>Redes, suporte e hardware</small></span><span class="rows__value">2022–2023</span></li>
+          <li><span class="rows__name">Técnico em Informática integrado ao ensino médio<small>IFAM, campus Coari</small></span><span class="rows__value">2015–2017</span></li>
+        </ul>
+        <div class="panel tools-panel span-6 start-7" role="img" aria-label="Ferramentas: Python, R, pandas, scikit-learn, VS Code, Power BI, Excel e GitHub. Áreas: imunologia, hematologia, microbiologia, genética e biologia molecular, bioestatística, GraphPad Prism e Cytoscape.">
+          <ul class="tools" aria-label="Ferramentas de análise">
+            <li><img src="assets/icons/python.svg" alt="">Python</li>
+            <li><img src="assets/icons/r.svg" alt="">R</li>
+            <li><img src="assets/icons/pandas.svg" alt="">pandas</li>
+            <li><img src="assets/icons/scikitlearn.svg" alt="">scikit-learn</li>
+            <li><img src="assets/icons/visual-studio-code.svg" alt="">VS Code</li>
+            <li><img src="assets/icons/power-bi.svg" alt="">Power BI</li>
+            <li><img src="assets/icons/xlsx.svg" alt="">Excel</li>
+            <li><img src="assets/icons/github.svg" alt="" class="ic-ink">GitHub</li>
+          </ul>
+          <ul class="tags" aria-label="Áreas e técnicas">
+            <li>Imunologia</li><li>Hematologia</li><li>Microbiologia</li><li>Genética e biologia molecular</li><li>Bioestatística</li><li>GraphPad Prism</li><li>Cytoscape</li>
+          </ul>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
+</main>
 
-    <!-- Seção Projetos -->
-    <section id="projetos">
-        <h2 class="section-title">Meus Projetos</h2>
-        <div class="projects-grid">
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="image/dash-prod.png" alt="Dashboard de Produção" style="width: 300px; height: 500px; object-fit: contain;">
-                </div>
-                <div class="project-content">
-                    <h3>Dashboard de produção</h3>
-                    <p>
-                        Uma ferramenta poderosa na área de produção para otimizar o trabalho com dados e tomar decisões mais precisas baseadas em estrategias de produção.
-                    </p>
-                    <div class="project-tags">
-                        <a href="https://app.powerbi.com/view?r=eyJrIjoiNGNiZjliM2MtNmUxOC00ODliLWFlZTMtY2QyZjBjZDAxMWI5IiwidCI6IjBhMTNmN2ZiLTM2OGUtNGQ0OC1hYjI2LTc5Y2FlMzBkNDA3ZCJ9" class="tag">Clique aqui para ver!</a>                       
-                    </div>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="image/dash-rh.png" alt="Dashboard de RH" style="width: 300px; height: 500px; object-fit: contain;">
-                </div>
-                <div class="project-content">
-                    <h3>Dashboard de RH</h3>
-                    <p>
-                        Uma ferramenta de análise de contratações de funcionários da área de RH, e gerando insigths para tomada de decisões e feedback geral
-                    </p>
-                    <div class="project-tags">
-                        <a href="https://i.ibb.co/JWk7ttwd/image.png" class="tag">Clique aqui para ver!</a>
-                    </div>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="image/dash-financeiro.png" alt="Dashboard de RH" style="width: 300px; height: 500px; object-fit: contain;">
-                </div>
-                <div class="project-content">
-                    <h3>Dashboard financeiro</h3>
-                    <p>
-                        Insigths gerados a partir de dados financeiros para melhor tomada de decisões e avaliação dos parâmetros associados as finanças.
-                    </p>
-                    <div class="project-tags">
-                        <a href="https://app.powerbi.com/view?r=eyJrIjoiZTAxZTE5M2YtNzVlMi00MTFhLTg5ZGQtNzg3ZDYwNDIzOGU5IiwidCI6IjBhMTNmN2ZiLTM2OGUtNGQ0OC1hYjI2LTc5Y2FlMzBkNDA3ZCJ9" class="tag">Clique aqui para ver!</a>
-                    </div>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="image/dash-vendas.png" alt="Dashboard de Vendas" style="width: 300px; height: 500px; object-fit: contain;">
-                </div>
-                <div class="project-content">
-                    <h3>Dashboard de Vendas</h3>
-                    <p>
-                        Utilize uma ferramenta que auxilie na tomada de decisões e 
-                        aplicação de estratégias aplicada a área de vendas na análise de dados. 
-                    </p>
-                    <div class="project-tags">
-                        <a href="https://app.powerbi.com/view?r=eyJrIjoiMWNjYzlkNDUtMjhmZC00NGYwLWJmMGUtYWFhZGU2OGYwMjJmIiwidCI6IjBhMTNmN2ZiLTM2OGUtNGQ0OC1hYjI2LTc5Y2FlMzBkNDA3ZCJ9" class="tag">Clique aqui para ver!</a>
-                    </div>
-                </div>
-            </div>
+<footer class="footer closing footer--dark ground-inverse g2m" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Fale comigo sobre aulas, pesquisa ou dados</h2><p class="t-lead">Convites para bancas, disciplinas, colaborações e projetos de análise.</p></div>
+        <a class="btn btn--primary" href="https://wa.me/5592985582702" target="_blank" rel="noopener">Falar no WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Lucas Oliveira</a>
+          <p class="footer__lede">Biomédico, professor e pesquisador em Manaus.</p>
         </div>
-    </section>
-
-    <!-- Seção Contato -->
-    <section id="contato">
-        <h2 class="section-title">Contato</h2>
-        <div class="contact-content">
-            <p>
-                Adoraria ouvir de você! Se você tem uma pergunta ou proposta, 
-                não hesite em entrar em contato comigo.
-            </p>
-            <div class="contact-methods">
-                <div class="contact-method">
-                    <h3><img src="image/curriculo.png" alt="Currículo" style="width: 30px; height: 30px; object-fit: contain; vertical-align: middle;" /> Currículo Lattes</h3>
-                    <a href="https://lattes.cnpq.br/4462322428308549">Veja meu curriculo Lattes</a>
-                </div>
-                <div class="contact-method">
-                    <h3><img src="image/linkedin.png" alt="LinkedIn" style="width: 30px; height: 30px; object-fit: contain; vertical-align: middle;" /> LinkedIn</h3>
-                    <a href="https://www.linkedin.com/in/lucas-oliveira-999b7819b" target="_blank">Visite meu LinkedIn</a>
-                </div>
-                <div class="contact-method">
-                    <h3><img src="image/github.png" alt="GitHub" style="width: 30px; height: 30px; object-fit: contain; vertical-align: middle;" /> GitHub</h3>
-                    <a href="https://github.com/Lucas-DataAnalyticsIA" target="_blank">Meu GitHub</a>
-                </div>
-            </div>
-            <a href="https://wa.me/5592985582702" class="btn btn-secondary">Entrar em contato</a>
+        <div class="span-2 footer__col"><h3>Página</h3><ul><li><a href="#ensino">Ensino</a></li><li><a href="#pesquisa">Pesquisa</a></li><li><a href="#publicacoes">Artigos</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Trabalho</h3><ul><li><a href="#projetos">Projetos</a></li><li><a href="#formacao">Formação</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Perfis</h3><ul><li><a href="https://lattes.cnpq.br/4462322428308549" target="_blank" rel="noopener">Currículo Lattes</a></li><li><a href="https://orcid.org/0000-0002-7084-4087" target="_blank" rel="noopener">ORCID</a></li><li><a href="https://github.com/Lucas-DataAnalyticsIA" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Redes</h3><ul><li><a href="https://www.linkedin.com/in/lucas-oliveira-999b7819b" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/lucasoliveira.biomed/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Lucas da Silva Oliveira. Nomes e logos de produtos são marcas de seus donos.</span>
+        <div class="socials">
+          <a href="https://www.instagram.com/lucasoliveira.biomed/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/icons/instagram.svg" alt="" class="ic-ink"></a>
+          <a href="https://www.linkedin.com/in/lucas-oliveira-999b7819b" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="assets/icons/linkedin.svg" alt=""></a>
+          <a href="https://orcid.org/0000-0002-7084-4087" target="_blank" rel="noopener" aria-label="ORCID"><img src="assets/icons/orcid.svg" alt=""></a>
+          <a href="https://github.com/Lucas-DataAnalyticsIA" target="_blank" rel="noopener" aria-label="GitHub"><img src="assets/icons/github.svg" alt="" class="ic-ink"></a>
         </div>
-    </section>
+      </div>
+    </div>
+  </div>
+</footer>
 
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 Meu Portfolio. Desenvolvido pelo próprio autor.</p>
-    </footer>
+<nav class="actionbar" aria-label="Ações rápidas">
+  <a class="btn btn--primary" href="https://wa.me/5592985582702" target="_blank" rel="noopener">Falar no WhatsApp</a>
+</nav>
 
-    <script>
-        // Menu Mobile
-        const menuToggle = document.getElementById('menuToggle');
-        const navMenu = document.getElementById('navMenu');
-
-        menuToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
-        });
-
-        // Fechar menu ao clicar em um link
-        document.querySelectorAll('.nav-menu a').forEach(link => {
-            link.addEventListener('click', () => {
-                navMenu.classList.remove('active');
-            });
-        });
-
-        // Scroll suave para seções
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Adicionar classe ativa ao nav quando fazendo scroll
-        window.addEventListener('scroll', () => {
-            const header = document.querySelector('header');
-            if (window.scrollY > 50) {
-                header.style.boxShadow = '0 4px 15px rgba(0, 0, 0, 0.2)';
-            } else {
-                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.3)';
-            }
-        });
-
-        // Efeito de animação ao fazer scroll
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.animation = 'fadeInUp 0.8s ease-out forwards';
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.skill-card, .softskill-card, .project-card, .contact-method, .experience-item, .article-item, .education-item').forEach(el => {
-            el.style.opacity = '0';
-            observer.observe(el);
-        });
-    </script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
 </body>
 </html>
-
-
-
-
-
