@@ -54,6 +54,8 @@
   .rows p { margin: 0; grid-column: 1; }
   #ensino .frame, #pesquisa .panel { height: 100%; min-height: 420px; }
   #ensino .frame .frame__img { object-position: 0 0; }
+  #ensino .frame > picture { position: static; }
+  #ensino .frame > picture > .frame__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
   #projetos .group .panel { --p-h: 300px; }
   #projetos > .wrap > .grid { row-gap: var(--s-6); }
   #projetos > .wrap > .grid .card > p { min-height: 0; }
@@ -74,6 +76,16 @@
   .pub-links { margin-top: var(--s-6); }
   @media (max-width: 639px) {
     .pub-links .btn { width: 100%; }
+    /* no celular as seções de artigos e o rodapé seguem a altura do conteúdo, sem faixas vazias */
+    html main > section.section:not(.hero, .statement), html footer.footer.closing { min-height: 0; grid-template-rows: auto; }
+    html main > section.section > .wrap > .fill, html main > section.section .group > .fill { flex: none; min-height: auto; }
+    html main > section.section .grid.fill > .frame--fill { flex: none; }
+    #publicacoes .wrap > .group + .group { margin-top: 0; }
+    /* a foto da abertura sem o cartão por cima */
+    .hero .ly-float { display: none; }
+    /* a tela do Gabarito Rápido inteira, no formato do celular */
+    #ensino .frame { min-height: 0; height: auto; }
+    #ensino .frame > picture, #ensino .frame > picture > .frame__img { display: block; position: static; width: 100%; height: auto; }
     .pub-links { margin-top: var(--s-5); }
     #pesquisa .dg-node--tile { width: auto; min-width: 40px; height: auto; flex-direction: column; gap: 6px; background: none; box-shadow: none; border: 0; }
     #pesquisa .dg-node--tile > .dg-ic { box-sizing: content-box; padding: 10px; border-radius: 10px; background: var(--p-bg); box-shadow: 0 0 0 1px var(--line); }
@@ -85,7 +97,7 @@
   :focus-visible { outline-color: var(--p-ink); }
   .ground-inverse :focus-visible { outline-color: var(--p-inv-ink); }
   @media (max-width: 639px) {
-    #ensino .frame, #pesquisa .panel { min-height: 240px; }
+    #pesquisa .panel { min-height: 340px; }
     .tools-panel { padding: var(--s-4); }
     #projetos .group .panel { --p-h: 200px; }
     #projetos > .wrap > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-5); }
@@ -156,7 +168,10 @@
           <li><span class="rows__name">Gabarito Rápido<small>Sistema piloto que eu criei</small></span><p>Corrige provas objetivas pela foto do celular e gera a planilha de notas da turma.</p><span class="rows__value">2026</span></li>
         </ul>
         <div class="frame frame--photo frame--fill span-6 start-7">
-          <img class="frame__img" src="image/gabarito-rapido.jpg" alt="Tela inicial do Gabarito Rápido com uma prova de exemplo corrigida" loading="lazy" data-source="client" data-subject="sistema Gabarito Rápido">
+          <picture>
+            <source media="(max-width: 639px)" srcset="image/gabarito-rapido-celular.jpg">
+            <img class="frame__img" src="image/gabarito-rapido.jpg" alt="Tela inicial do Gabarito Rápido com uma prova de exemplo corrigida" loading="lazy" data-source="client" data-subject="sistema Gabarito Rápido">
+          </picture>
         </div>
       </div>
     </div>
@@ -188,7 +203,7 @@
     </div>
   </section>
 
-  <section class="section g2m" id="publicacoes" aria-labelledby="publicacoes-h">
+  <section class="section" id="publicacoes" aria-labelledby="publicacoes-h">
     <div class="wrap">
       <div class="group">
         <div class="section-head">
@@ -295,7 +310,7 @@
   </section>
 </main>
 
-<footer class="footer closing footer--dark ground-inverse g2m" id="contact" aria-labelledby="close-h">
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
