@@ -72,7 +72,13 @@
   @media (max-width: 1023px) { #ensino .frame, #pesquisa .panel { min-height: 280px; } }
   .hero h1 { hyphens: manual; }
   .pub-links { margin-top: var(--s-6); }
-  @media (max-width: 639px) { .footer.closing { padding-bottom: calc(var(--s-7, 48px) + 76px); } }
+  @media (max-width: 639px) {
+    .pub-links .btn { width: 100%; }
+    .pub-links { margin-top: var(--s-5); }
+    #pesquisa .dg-node--tile { width: auto; min-width: 40px; height: auto; flex-direction: column; gap: 6px; background: none; box-shadow: none; border: 0; }
+    #pesquisa .dg-node--tile > .dg-ic { box-sizing: content-box; padding: 10px; border-radius: 10px; background: var(--p-bg); box-shadow: 0 0 0 1px var(--line); }
+    #pesquisa .dg-node--tile > .dg-cap { position: static; translate: none; }
+  }
   @media (min-width: 640px) { #publicacoes .wrap > .rows > li:first-child { padding-top: var(--s-4); } }
   .tools-panel { padding: var(--s-6); display: block; }
   .tools-panel .tools li { background: var(--p-bg); }
@@ -193,14 +199,16 @@
           <li><span class="rows__name"><a class="link" href="https://periodicos.ufam.edu.br/index.php/revistahugv/article/view/19010" target="_blank" rel="noopener">Aspectos clínicos, hematológicos e imunológicos da anemia falciforme na população do Amazonas</a><small>Revista do Hospital Universitário Getúlio Vargas, revisão</small></span><span class="rows__value">2026</span></li>
         </ul>
       </div>
-      <ul class="rows">
-        <li><span class="rows__name"><a class="link" href="https://onlinelibrary.wiley.com/doi/10.1155/jimr/8747974" target="_blank" rel="noopener">HLA-G in hematological malignancies: immunoregulatory mechanisms and implications for immune evasion and immunotherapy</a><small>Journal of Immunology Research, revisão</small></span><span class="rows__value">2026</span></li>
-        <li><span class="rows__name"><a class="link" href="https://www.nature.com/articles/s41598-024-71419-x" target="_blank" rel="noopener">Immunologic mediators profile in COVID-19 convalescence</a><small>Scientific Reports, artigo original</small></span><span class="rows__value">2024</span></li>
-        <li><span class="rows__name"><a class="link" href="https://www.mdpi.com/2673-5601/3/1/7" target="_blank" rel="noopener">Immune dynamics involved in acute and convalescent COVID-19 patients</a><small>Immuno (MDPI), revisão</small></span><span class="rows__value">2023</span></li>
-      </ul>
-      <div class="btn-row pub-links">
-        <a class="btn btn--secondary" href="https://lattes.cnpq.br/4462322428308549" target="_blank" rel="noopener">Ver o currículo Lattes</a>
-        <a class="btn btn--secondary" href="https://orcid.org/0000-0002-7084-4087" target="_blank" rel="noopener">Ver o perfil no ORCID</a>
+      <div class="group">
+        <ul class="rows">
+          <li><span class="rows__name"><a class="link" href="https://onlinelibrary.wiley.com/doi/10.1155/jimr/8747974" target="_blank" rel="noopener">HLA-G in hematological malignancies: immunoregulatory mechanisms and implications for immune evasion and immunotherapy</a><small>Journal of Immunology Research, revisão</small></span><span class="rows__value">2026</span></li>
+          <li><span class="rows__name"><a class="link" href="https://www.nature.com/articles/s41598-024-71419-x" target="_blank" rel="noopener">Immunologic mediators profile in COVID-19 convalescence</a><small>Scientific Reports, artigo original</small></span><span class="rows__value">2024</span></li>
+          <li><span class="rows__name"><a class="link" href="https://www.mdpi.com/2673-5601/3/1/7" target="_blank" rel="noopener">Immune dynamics involved in acute and convalescent COVID-19 patients</a><small>Immuno (MDPI), revisão</small></span><span class="rows__value">2023</span></li>
+        </ul>
+        <div class="btn-row pub-links">
+          <a class="btn btn--secondary" href="https://lattes.cnpq.br/4462322428308549" target="_blank" rel="noopener">Ver o currículo Lattes</a>
+          <a class="btn btn--secondary" href="https://orcid.org/0000-0002-7084-4087" target="_blank" rel="noopener">Ver o perfil no ORCID</a>
+        </div>
       </div>
     </div>
   </section>
@@ -304,7 +312,7 @@
         <div class="span-2 footer__col"><h3>Página</h3><ul><li><a href="#ensino">Ensino</a></li><li><a href="#pesquisa">Pesquisa</a></li><li><a href="#publicacoes">Artigos</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Trabalho</h3><ul><li><a href="#projetos">Projetos</a></li><li><a href="#formacao">Formação</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Perfis</h3><ul><li><a href="https://lattes.cnpq.br/4462322428308549" target="_blank" rel="noopener">Currículo Lattes</a></li><li><a href="https://orcid.org/0000-0002-7084-4087" target="_blank" rel="noopener">ORCID</a></li><li><a href="https://github.com/Lucas-DataAnalyticsIA" target="_blank" rel="noopener">GitHub</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Redes</h3><ul><li><a href="https://www.linkedin.com/in/lucas-oliveira-999b7819b" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/lucasoliveira.biomed/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Redes</h3><ul><li><a href="https://www.linkedin.com/in/lucas-oliveira-999b7819b" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/lucasoliveira.biomed/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://wa.me/5592985582702" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Lucas da Silva Oliveira. Nomes e logos de produtos são marcas de seus donos.</span>
