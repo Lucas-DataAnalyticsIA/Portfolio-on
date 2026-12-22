@@ -53,6 +53,9 @@
   .rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
   .rows p { margin: 0; grid-column: 1; }
   #ensino .frame, #pesquisa .panel { height: 100%; min-height: 420px; }
+  /* a tela da demonstração do ATLAS inteira, na proporção dela */
+  #atlas .frame { height: auto; min-height: 0; align-self: start; }
+  #atlas .frame > picture, #atlas .frame > picture > .frame__img { display: block; position: static; width: 100%; height: auto; }
   #ensino .frame .frame__img { object-position: 0 0; }
   #ensino .frame > picture { position: static; }
   #ensino .frame > picture > .frame__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
@@ -224,6 +227,34 @@
         <div class="btn-row pub-links">
           <a class="btn btn--secondary" href="https://lattes.cnpq.br/4462322428308549" target="_blank" rel="noopener">Ver o currículo Lattes</a>
           <a class="btn btn--secondary" href="https://orcid.org/0000-0002-7084-4087" target="_blank" rel="noopener">Ver o perfil no ORCID</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="atlas" style="--hm: 2" aria-labelledby="atlas-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="atlas-h">ATLAS Acadêmico, o assistente de IA que eu criei. <span class="muted">Briefing, voz e pesquisa para a rotina de quem ensina e pesquisa.</span></h2>
+      </div>
+      <div class="grid grid--top fill">
+        <div class="span-6">
+          <ul class="rows">
+            <li><span class="rows__name">O problema<small>Uma rotina espalhada em muitos lugares</small></span><p>E-mails de alunos, bancas de TCC, comitê de ética, prazos da pós-graduação e tarefas ficam em lugares diferentes, e algo sempre se perde.</p></li>
+            <li><span class="rows__name">Briefing por turnos<small>Às 6h, 12h e 18h</small></span><p>O ATLAS lê a agenda, o Gmail e o Todoist e mostra o que precisa de atenção, o que já se resolveu e as tarefas por prioridade. Itens marcados como resolvidos não voltam.</p></li>
+            <li><span class="rows__name">Console com voz e pesquisa<small>Conversa, histórico e PubMed</small></span><p>Responde em voz alta e busca artigos no PubMed citando só o que recuperou, com o DOI de cada um.</p></li>
+            <li><span class="rows__name">Por que sobre o Claude<small>Depois de testar um modelo local</small></span><p>Testei o OpenJarvis rodando no meu computador e optei pela nuvem: respostas mais confiáveis em conteúdo científico, nenhum servidor para manter e os dados na conta de cada pessoa.</p></li>
+            <li><span class="rows__name">Resultado<small>Em uso diário desde outubro de 2026</small></span><p>Organiza a minha semana de aulas, orientações e pesquisa e virou o modelo da implantação que passo a oferecer a outros professores e pesquisadores.</p></li>
+          </ul>
+          <div class="btn-row pub-links">
+            <a class="btn btn--primary" href="https://claude.ai/artifact/JEzkyKpLkyqBE1poCHSwKw" target="_blank" rel="noopener">Ver a demonstração<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          </div>
+        </div>
+        <div class="frame frame--photo frame--fill span-6 start-7">
+          <picture>
+            <source media="(max-width: 639px)" srcset="image/atlas-academico-celular.jpg">
+            <img class="frame__img" src="image/atlas-academico.jpg" alt="Demonstração do ATLAS Acadêmico: briefing do turno matutino com aulas, pendências e tarefas por prioridade, com dados fictícios" loading="lazy" data-source="client" data-subject="demonstração do ATLAS Acadêmico">
+          </picture>
         </div>
       </div>
     </div>
